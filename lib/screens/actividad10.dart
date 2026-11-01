@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../widgets/custom_drawer.dart'; 
+import 'package:google_fonts/google_fonts.dart';
+
+import '../widgets/custom_drawer.dart';
 
 class Actividad10 extends StatefulWidget {
   const Actividad10({super.key});
@@ -32,20 +34,23 @@ class _Actividad10State extends State<Actividad10> {
   @override
   Widget build(BuildContext context) {
     
-    final Color primaryColor = Theme.of(context).appBarTheme.backgroundColor ?? Colors.green;
+    final Color primaryColor =
+        Theme.of(context).colorScheme.primary;
 
     return Scaffold(
       drawer: const CustomDrawer(),
       appBar: AppBar(
         title: const Text('Contador de clics'),
-        backgroundColor: primaryColor, 
+        backgroundColor: primaryColor,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
       ),
       body: Center(
         child: Text(
           'Has hecho clic $_contador veces',
-          style: TextStyle(
+          style: GoogleFonts.poppins(
             fontSize: 24,
-            color: primaryColor, 
+            color: primaryColor,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -53,13 +58,15 @@ class _Actividad10State extends State<Actividad10> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           FloatingActionButton(
+            heroTag: 'restar-contador',
             onPressed: _restarContador,
             tooltip: 'Restar',
-            backgroundColor: Colors.redAccent, 
+            backgroundColor: Colors.redAccent,
             child: const Icon(Icons.remove),
           ),
           const SizedBox(width: 16),
           FloatingActionButton(
+            heroTag: 'reiniciar-contador',
             onPressed: _reiniciarContador,
             tooltip: 'Reiniciar',
             backgroundColor: Colors.grey,
@@ -67,9 +74,10 @@ class _Actividad10State extends State<Actividad10> {
           ),
           const SizedBox(width: 16),
           FloatingActionButton(
+            heroTag: 'incrementar-contador',
             onPressed: _incrementarContador,
             tooltip: 'Incrementar',
-            backgroundColor: primaryColor, 
+            backgroundColor: primaryColor,
             child: const Icon(Icons.add),
           ),
         ],
