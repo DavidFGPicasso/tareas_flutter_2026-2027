@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'theme/app_theme.dart';
+import 'screens/home_screen.dart';
 import 'screens.dart';
-import 'widgets/custom_drawer.dart';
 
 void main() => runApp(const MyApp());
 
@@ -12,11 +13,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      // Color para el appBar.
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(),
+      theme: AppTheme.lightTheme,
+      home: const HomeScreen(),
       // rutas para acceder a las actividades.
       routes: {
         '/actividad1': (_) => const Actividad1(),
@@ -30,32 +28,9 @@ class MyApp extends StatelessWidget {
         '/actividad9': (_) => const Actividad9(),
         '/actividad10': (_) => const Actividad10(),
         '/actividad11': (_) => const Actividad11(),
+        '/actividad12': (_) => const Actividad12(),
+        '/actividad13': (_) => const Actividad13(),
       },
-    );
-  }
-}
-
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Actividades Flutter'),
-        // colores.
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Theme.of(context).colorScheme.onPrimary,
-      ),
-      // Mostramos el drawer.
-      drawer: const CustomDrawer(),
-      body: Center(
-        child: Icon(
-          Icons.flutter_dash,
-          size: 100,
-          color: Theme.of(context).colorScheme.primary,
-        ),
-      ),
     );
   }
 }

@@ -7,13 +7,12 @@ class Actividad2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      drawer: CustomDrawer(),
-      appBar: AppBar(
-        title: const Text('Imagen Personal'),
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        foregroundColor: Theme.of(context).colorScheme.onPrimary,
-      ),
+      drawer: const CustomDrawer(),
+      backgroundColor: theme.scaffoldBackgroundColor,
+      appBar: AppBar(title: const Text('Imagen Personal')),
       body: Center(
         // hacemos un child para guardar la imagen y el texto.
         child: Column(
@@ -23,13 +22,15 @@ class Actividad2 extends StatelessWidget {
             const CircleAvatar(
               radius: 80,
               // Imagen de fondo.
-              backgroundImage: AssetImage('assets/images/imagenrepresenta.webp'),
+              backgroundImage: AssetImage(
+                'assets/images/imagenrepresenta.webp',
+              ),
             ),
             const SizedBox(height: 20),
             // Texto con el nombre.
-            const Text(
+            Text(
               'David Flores Gutiérrez',
-              style: TextStyle(fontSize: 22),
+              style: theme.textTheme.titleLarge?.copyWith(fontSize: 22),
             ),
           ],
         ),

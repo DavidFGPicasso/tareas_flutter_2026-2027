@@ -36,17 +36,15 @@ class CustomDrawer extends StatelessWidget {
             _drawerItem(context, '9. Actividad 9', '/actividad9'),
             _drawerItem(context, '10. Actividad 10', '/actividad10'),
             _drawerItem(context, '11. Actividad 11', '/actividad11'),
+            _drawerItem(context, '12. Actividad 12', '/actividad12'),
+            _drawerItem(context, '13. Actividad 13', '/actividad13'),
           ],
         ),
       ),
     );
   }
 
-  Widget _drawerItem(
-    BuildContext context,
-    String title,
-    String route,
-  ) {
+  Widget _drawerItem(BuildContext context, String title, String route) {
     // Listtile para cada item.
     return ListTile(
       title: Text(title),

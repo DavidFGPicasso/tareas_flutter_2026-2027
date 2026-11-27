@@ -10,3 +10,5 @@ export 'screens/actividad8.dart';
 export 'screens/actividad9.dart';
 export 'screens/actividad10.dart';
 export 'screens/actividad11.dart';
+export 'screens/actividad12.dart';
+export 'screens/actividad13.dart';
